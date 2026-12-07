@@ -1,0 +1,24 @@
+# Kwas — Progress
+
+## Milestones
+- [x] 1. Data (scripts/build_players.py → src/data/players.json)
+- [ ] 2. Scaffold (Vite React TS + Tailwind + Motion)
+- [ ] 3. Game logic + Vitest
+- [ ] 4. Game UI (unlimited mode)
+- [ ] 5. Supabase migration + client + .env.example
+- [ ] 6. Auth + persistence
+- [ ] 7. Highscores page + routing
+- [ ] 8. Design pass (impeccable audit/critique/polish)
+- [ ] 9. Deploy prep (vercel.json, README)
+- [ ] 10. MORNING.md
+- [ ] 11. Final check + DONE.md
+
+## Decisions
+
+### M1 Data
+- Real CSV columns: player_id, first_name, last_name, name, last_season, current_club_id, player_code, country_of_birth, city_of_birth, country_of_citizenship, date_of_birth, sub_position, position, foot, height_in_cm, contract_expiration_date, agent_name, image_url, international_caps, international_goals, current_national_team_id, url, current_club_domestic_competition_id, current_club_name, market_value_in_eur, highest_market_value_in_eur
+- Latest season in file: 2025 (label "2025/26"). **729 players kept** across 20 clubs.
+- Nationality = `country_of_citizenship` (closest column). Club = `current_club_name`. Position groups come straight from `position`.
+- The raw file has stale GB1 rows for relegated clubs (Swansea, Watford, ...), so I kept only the 20 clubs with the most players (matches the real 2025/26 league).
+- Age reference date constant: 2025-08-15 (start of the season), stored in the script and written into players.json.
+- Judgment call: added an `answer_pool` flag (top 350 by market value) so the mystery player is a recognisable name. Every player stays searchable.
