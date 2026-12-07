@@ -2,7 +2,7 @@
 
 ## Milestones
 - [x] 1. Data (scripts/build_players.py → src/data/players.json)
-- [ ] 2. Scaffold (Vite React TS + Tailwind + Motion)
+- [x] 2. Scaffold (Vite React TS + Tailwind + Motion)
 - [ ] 3. Game logic + Vitest
 - [ ] 4. Game UI (unlimited mode)
 - [ ] 5. Supabase migration + client + .env.example
@@ -22,3 +22,6 @@
 - The raw file has stale GB1 rows for relegated clubs (Swansea, Watford, ...), so I kept only the 20 clubs with the most players (matches the real 2025/26 league).
 - Age reference date constant: 2025-08-15 (start of the season), stored in the script and written into players.json.
 - Judgment call: added an `answer_pool` flag (top 350 by market value) so the mystery player is a recognisable name. Every player stays searchable.
+
+### M2 Scaffold
+- Wrote Vite/React/TS config by hand (create-vite is interactive). Tailwind v4 via @tailwindcss/vite, Motion, react-router-dom, supabase-js, Vitest. `npm run build` passes.
