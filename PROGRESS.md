@@ -6,7 +6,7 @@
 - [x] 3. Game logic + Vitest
 - [x] 4. Game UI (unlimited mode)
 - [x] 5. Supabase migration + client + .env.example
-- [ ] 6. Auth + persistence
+- [x] 6. Auth + persistence
 - [ ] 7. Highscores page + routing
 - [ ] 8. Design pass (impeccable audit/critique/polish)
 - [ ] 9. Deploy prep (vercel.json, README)
@@ -42,3 +42,9 @@
 - supabase/migrations/001_init.sql: `games` table + RLS (insert/select own rows only) + `leaderboard(max_rows)` security-definer function (username from GitHub `user_name` metadata, wins, avg guesses on won games; ranked wins desc then avg asc).
 - Leaderboard lists only users with at least one win (avg on won games is undefined otherwise). `user_id` defaults to `auth.uid()`.
 - src/lib/supabase.ts exports `null` when env vars are missing.
+
+### M6 Auth + persistence
+- AuthProvider (src/lib/auth.tsx) wraps the app: GitHub OAuth via `signInWithOAuth` (redirectTo = window.location.origin), sign-out, username from GitHub metadata. When Supabase env vars are missing the header shows a disabled "Login unavailable" button and the game stays fully playable.
+- Finished games are inserted into `games` for signed-in users (note on the result card: Saving / Game saved / error). Guests get a "Sign in to save" note and nothing is stored.
+- Not testable here (no Supabase project / network): real OAuth and inserts. Verified only the env-less path in the browser and type-checks.
+- Header: subtitle moved to its own row and help is an icon button so it fits at 360px.
