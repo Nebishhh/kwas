@@ -4,7 +4,7 @@
 - [x] 1. Data (scripts/build_players.py → src/data/players.json)
 - [x] 2. Scaffold (Vite React TS + Tailwind + Motion)
 - [x] 3. Game logic + Vitest
-- [ ] 4. Game UI (unlimited mode)
+- [x] 4. Game UI (unlimited mode)
 - [ ] 5. Supabase migration + client + .env.example
 - [ ] 6. Auth + persistence
 - [ ] 7. Highscores page + routing
@@ -30,3 +30,10 @@
 - Pure functions in src/game/ (compare.ts, search.ts); 17 Vitest tests pass.
 - Age arrow semantics: `higher` = the answer is older than the guess (up arrow), `lower` = younger (down arrow).
 - Search/pick helpers live in src/game too (prefix/word match, accent-insensitive; mystery drawn from `answer_pool`).
+
+### M4 Game UI
+- Row layout: player name caption above 4 hint tiles (Club / Nation / Pos / Age) so everything fits a 375px phone. Newest guess is on top. Position tile shows an abbreviation (CB, RW...), club tile uses the short-name map in src/lib/clubs.ts.
+- Typing an already-guessed name shakes the box with "Already guessed."; guessed players are also removed from the dropdown.
+- Result card is a non-modal bottom sheet so the grid stays visible. Reduced motion is handled globally with `MotionConfig reducedMotion="user"`.
+- Impeccable launcher (`impeccable context`) not run: it downloads a binary, which the "network only for npm/pip/fonts/git" rule forbids. I read the skill's reference files directly (craft-floor etc.) and will do the audit/critique by hand against those references in M8.
+- Fonts (Satoshi, Noto Sans Ethiopic) load from Fontshare/Google Fonts at runtime; they are blocked in this sandbox so verified with fallbacks only.

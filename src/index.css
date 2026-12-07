@@ -1,1 +1,96 @@
 @import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-match: var(--match);
+  --color-match-ink: var(--match-ink);
+  --color-close: var(--close);
+  --color-close-ink: var(--close-ink);
+  --color-none: var(--none);
+  --color-none-ink: var(--none-ink);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+  --font-display: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+  --font-amharic: "Noto Sans Ethiopic", "Nyala", -apple-system, sans-serif;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
+  --shadow-sheet: 0 -4px 12px rgb(0 0 0 / 0.06), 0 -24px 48px rgb(0 0 0 / 0.12);
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --surface-2: #ededf0;
+  --ink: #1d1d1f;
+  --ink-2: #6e6e73;
+  --line: rgb(0 0 0 / 0.1);
+  --accent: #0071e3;
+  --accent-ink: #ffffff;
+  --glass: rgb(245 245 247 / 0.72);
+  --match: #34c759;
+  --match-ink: #052e12;
+  --close: #ffcc00;
+  --close-ink: #302600;
+  --none: #e5e5ea;
+  --none-ink: #3a3a3c;
+  --scrim: rgb(0 0 0 / 0.32);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --surface: #1c1c1e;
+    --surface-2: #2c2c2e;
+    --ink: #f5f5f7;
+    --ink-2: #a1a1a6;
+    --line: rgb(255 255 255 / 0.14);
+    --accent: #0a84ff;
+    --accent-ink: #ffffff;
+    --glass: rgb(0 0 0 / 0.66);
+    --match: #30d158;
+    --match-ink: #021c0a;
+    --close: #ffd60a;
+    --close-ink: #2b2200;
+    --none: #3a3a3c;
+    --none-ink: #f2f2f7;
+    --scrim: rgb(0 0 0 / 0.6);
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.5);
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+
+button { font: inherit; cursor: pointer; touch-action: manipulation; }
+
+::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
