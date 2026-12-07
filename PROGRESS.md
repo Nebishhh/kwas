@@ -5,7 +5,7 @@
 - [x] 2. Scaffold (Vite React TS + Tailwind + Motion)
 - [x] 3. Game logic + Vitest
 - [x] 4. Game UI (unlimited mode)
-- [ ] 5. Supabase migration + client + .env.example
+- [x] 5. Supabase migration + client + .env.example
 - [ ] 6. Auth + persistence
 - [ ] 7. Highscores page + routing
 - [ ] 8. Design pass (impeccable audit/critique/polish)
@@ -37,3 +37,8 @@
 - Result card is a non-modal bottom sheet so the grid stays visible. Reduced motion is handled globally with `MotionConfig reducedMotion="user"`.
 - Impeccable launcher (`impeccable context`) not run: it downloads a binary, which the "network only for npm/pip/fonts/git" rule forbids. I read the skill's reference files directly (craft-floor etc.) and will do the audit/critique by hand against those references in M8.
 - Fonts (Satoshi, Noto Sans Ethiopic) load from Fontshare/Google Fonts at runtime; they are blocked in this sandbox so verified with fallbacks only.
+
+### M5 Supabase
+- supabase/migrations/001_init.sql: `games` table + RLS (insert/select own rows only) + `leaderboard(max_rows)` security-definer function (username from GitHub `user_name` metadata, wins, avg guesses on won games; ranked wins desc then avg asc).
+- Leaderboard lists only users with at least one win (avg on won games is undefined otherwise). `user_id` defaults to `auth.uid()`.
+- src/lib/supabase.ts exports `null` when env vars are missing.
