@@ -3,7 +3,7 @@
 ## Milestones
 - [x] 1. Data (scripts/build_players.py → src/data/players.json)
 - [x] 2. Scaffold (Vite React TS + Tailwind + Motion)
-- [ ] 3. Game logic + Vitest
+- [x] 3. Game logic + Vitest
 - [ ] 4. Game UI (unlimited mode)
 - [ ] 5. Supabase migration + client + .env.example
 - [ ] 6. Auth + persistence
@@ -25,3 +25,8 @@
 
 ### M2 Scaffold
 - Wrote Vite/React/TS config by hand (create-vite is interactive). Tailwind v4 via @tailwindcss/vite, Motion, react-router-dom, supabase-js, Vitest. `npm run build` passes.
+
+### M3 Game logic
+- Pure functions in src/game/ (compare.ts, search.ts); 17 Vitest tests pass.
+- Age arrow semantics: `higher` = the answer is older than the guess (up arrow), `lower` = younger (down arrow).
+- Search/pick helpers live in src/game too (prefix/word match, accent-insensitive; mystery drawn from `answer_pool`).
