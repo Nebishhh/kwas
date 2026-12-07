@@ -9,8 +9,8 @@
 - [x] 6. Auth + persistence
 - [x] 7. Highscores page + routing
 - [x] 8. Design pass (impeccable audit/critique/polish)
-- [ ] 9. Deploy prep (vercel.json, README)
-- [ ] 10. MORNING.md
+- [x] 9. Deploy prep (vercel.json, README)
+- [x] 10. MORNING.md
 - [ ] 11. Final check + DONE.md
 
 ## Decisions
@@ -71,3 +71,8 @@ Critique fixes:
 - Header: subtitle on its own row, wordmark + actions on one line.
 Polish: caret/scrollbar/selection themed from the palette, theme-color meta (light/dark), inline SVG favicon, hover state on buttons, `prefers-reduced-transparency` fallback for the glass header.
 Known/accepted: tile colours are green/yellow/gray as specified (no extra shape marks); GuessRow flip animation replays when returning from Highscores.
+
+### M9 Deploy prep / M10 MORNING.md
+- vercel.json rewrites everything to index.html (BrowserRouter needs it for /highscores).
+- README covers setup, scripts, Vercel, data rebuild, Kaggle/Transfermarkt attribution and known limitations.
+- MORNING.md: Supabase project, SQL, GitHub OAuth app (callback is the Supabase /auth/v1/callback URL), redirect URLs for localhost:5173 + Vercel, .env, Vercel env vars, end-to-end test.
