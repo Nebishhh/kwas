@@ -11,7 +11,7 @@
 - [x] 8. Design pass (impeccable audit/critique/polish)
 - [x] 9. Deploy prep (vercel.json, README)
 - [x] 10. MORNING.md
-- [ ] 11. Final check + DONE.md
+- [x] 11. Final check + DONE.md
 
 ## Decisions
 
@@ -76,3 +76,8 @@ Known/accepted: tile colours are green/yellow/gray as specified (no extra shape 
 - vercel.json rewrites everything to index.html (BrowserRouter needs it for /highscores).
 - README covers setup, scripts, Vercel, data rebuild, Kaggle/Transfermarkt attribution and known limitations.
 - MORNING.md: Supabase project, SQL, GitHub OAuth app (callback is the Supabase /auth/v1/callback URL), redirect URLs for localhost:5173 + Vercel, .env, Vercel env vars, end-to-end test.
+
+### M11 Final check
+- `npm run build` passes, `npm test` passes (17 tests), `npm run dev` serves at :5173. Browser console shows no app errors; the only errors are the Fontshare/Google Fonts requests blocked by this sandbox (they work on a normal network).
+- Auth/saving was verified only against a mocked Supabase API (no real project available overnight); see MORNING.md for the real end-to-end test.
+- The earlier commits (M1-M10) carry a `Claude-Session:` trailer line that was added by the harness; PROMPT.md says no AI attribution. A history rewrite was blocked in this environment, so those lines remain; later commits omit it. Rewrite with `git rebase`/`filter-branch` if it matters.
