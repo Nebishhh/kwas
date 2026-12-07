@@ -1,35 +1,13 @@
 import { AnimatePresence } from 'motion/react'
-import { useCallback, useState } from 'react'
 import { MAX_GUESSES } from '../game'
 import { players } from '../data'
-import { useGame } from '../hooks/useGame'
-import type { FinishedGame } from '../hooks/useGame'
+import { useGameContext } from '../hooks/GameContext'
 import GuessRow from '../components/GuessRow'
 import ResultCard from '../components/ResultCard'
 import SearchBox from '../components/SearchBox'
-import { useAuth } from '../lib/auth'
-import { saveGame } from '../lib/games'
 
 export default function Play() {
-  const { enabled, user } = useAuth()
-  const [note, setNote] = useState<string | undefined>()
-
-  const onFinish = useCallback(
-    async (g: FinishedGame) => {
-      if (!enabled) return
-      if (!user) return setNote('Sign in with GitHub to save your games and join the leaderboard.')
-      setNote('Saving…')
-      const ok = await saveGame(g.answer.id, g.guessesUsed, g.won)
-      setNote(ok ? 'Game saved.' : 'Could not save this game. Check your connection.')
-    },
-    [enabled, user],
-  )
-
-  const { answer, guesses, guessedIds, status, submit, reset: resetGame } = useGame(players, onFinish)
-  const reset = () => {
-    setNote(undefined)
-    resetGame()
-  }
+  const { answer, guesses, guessedIds, status, submit, reset, note } = useGameContext()
   const done = status !== 'playing'
 
   return (

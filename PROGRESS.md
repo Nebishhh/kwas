@@ -7,7 +7,7 @@
 - [x] 4. Game UI (unlimited mode)
 - [x] 5. Supabase migration + client + .env.example
 - [x] 6. Auth + persistence
-- [ ] 7. Highscores page + routing
+- [x] 7. Highscores page + routing
 - [ ] 8. Design pass (impeccable audit/critique/polish)
 - [ ] 9. Deploy prep (vercel.json, README)
 - [ ] 10. MORNING.md
@@ -48,3 +48,8 @@
 - Finished games are inserted into `games` for signed-in users (note on the result card: Saving / Game saved / error). Guests get a "Sign in to save" note and nothing is stored.
 - Not testable here (no Supabase project / network): real OAuth and inserts. Verified only the env-less path in the browser and type-checks.
 - Header: subtitle moved to its own row and help is an icon button so it fits at 360px.
+
+### M7 Highscores + routing
+- react-router-dom (BrowserRouter): `/` Play, `/highscores`. Segmented Play/Highscores control in the header; page switch is a 150ms opacity crossfade (AnimatePresence, mode="wait").
+- Game state lives in a GameProvider above the router so switching tabs does not lose a game in progress (and saving logic lives there too).
+- Highscores: "Your stats" (played, wins, win rate, avg guesses, count up from 0; own stats come from the RLS-protected `games` table) and the leaderboard (`leaderboard()` RPC, top 25). Empty/loading/error/unconfigured states are all handled; guests see a sign-in prompt.
