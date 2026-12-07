@@ -1,9 +1,11 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useRef } from 'react'
+import type { ReactNode } from 'react'
+import Arrow from './Arrow'
 import Button from './Button'
 
-const Swatch = ({ cls, children }: { cls: string; children: string }) => (
-  <span className={`inline-flex h-9 w-14 items-center justify-center rounded-lg text-xs font-semibold ${cls}`}>
+const Swatch = ({ cls, children }: { cls: string; children: ReactNode }) => (
+  <span className={`inline-flex h-9 w-16 shrink-0 items-center justify-center gap-1 rounded-lg text-xs font-semibold ${cls}`}>
     {children}
   </span>
 )
@@ -12,10 +14,21 @@ export default function HowToPlay({ open, onClose }: { open: boolean; onClose: (
   const btn = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     if (!open) return
+    const opener = document.activeElement as HTMLElement | null
     btn.current?.focus()
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+      // The dialog has a single control, so Tab stays on it.
+      if (e.key === 'Tab') {
+        e.preventDefault()
+        btn.current?.focus()
+      }
+    }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      opener?.focus?.()
+    }
   }, [open, onClose])
 
   return (
@@ -59,7 +72,7 @@ export default function HowToPlay({ open, onClose }: { open: boolean; onClose: (
                 <span>Not a match.</span>
               </li>
               <li className="flex items-center gap-3">
-                <Swatch cls="bg-none text-none-ink">27 ↑</Swatch>
+                <Swatch cls="bg-none text-none-ink">27<Arrow dir="up" size={12} /></Swatch>
                 <span>The arrow points toward the right age: up means older, down means younger.</span>
               </li>
             </ul>

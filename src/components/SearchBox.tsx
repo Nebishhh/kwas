@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useAnimationControls } from 'motion/react'
-import { useId, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { Player } from '../game'
 import { normalize, searchPlayers } from '../game'
 import { shortClub, shortPosition } from '../lib/clubs'
@@ -25,6 +25,16 @@ export default function SearchBox({ players, guessedIds, disabled, onGuess }: Pr
     [players, query, guessedIds],
   )
   const showList = open && results.length > 0
+
+  // Bring the keyboard-highlighted option into view, and refocus after "Play again".
+  useEffect(() => {
+    document.getElementById(`${listId}-${active}`)?.scrollIntoView({ block: 'nearest' })
+  }, [active, showList, listId])
+  const wasDisabled = useRef(disabled)
+  useEffect(() => {
+    if (wasDisabled.current && !disabled) inputRef.current?.focus({ preventScroll: true })
+    wasDisabled.current = disabled
+  }, [disabled])
 
   const shake = (message: string) => {
     setError(message)

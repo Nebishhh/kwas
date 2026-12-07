@@ -8,7 +8,7 @@
 - [x] 5. Supabase migration + client + .env.example
 - [x] 6. Auth + persistence
 - [x] 7. Highscores page + routing
-- [ ] 8. Design pass (impeccable audit/critique/polish)
+- [x] 8. Design pass (impeccable audit/critique/polish)
 - [ ] 9. Deploy prep (vercel.json, README)
 - [ ] 10. MORNING.md
 - [ ] 11. Final check + DONE.md
@@ -53,3 +53,21 @@
 - react-router-dom (BrowserRouter): `/` Play, `/highscores`. Segmented Play/Highscores control in the header; page switch is a 150ms opacity crossfade (AnimatePresence, mode="wait").
 - Game state lives in a GameProvider above the router so switching tabs does not lose a game in progress (and saving logic lives there too).
 - Highscores: "Your stats" (played, wins, win rate, avg guesses, count up from 0; own stats come from the RLS-protected `games` table) and the leaderboard (`leaderboard()` RPC, top 25). Empty/loading/error/unconfigured states are all handled; guests see a sign-in prompt.
+
+### M8 Design pass (audit + critique + polish, done by hand against the impeccable references; detector binary not run, see M4 note)
+Verified in Chromium at 320/360/375px, light + dark, reduced motion, and with a mocked Supabase backend (leaderboard, stats, save).
+
+Audit findings fixed:
+- A11y: guess grid used invalid table/row ARIA with aria-label on divs -> now an `<ol>` of `<li>` rows; each tile carries visually hidden "Club: ... , no match" text so colour is never the only signal. Column labels are decorative (aria-hidden).
+- A11y: How-to modal now traps Tab, closes on Escape, restores focus to the opener; result card is a non-modal `region`, focuses "Play again" once it appears; search box refocuses after "Play again"; active dropdown option scrolls into view during arrow navigation.
+- Touch targets: header controls raised from 36px to 40px (buttons 44px elsewhere).
+- Contrast: disabled "Login unavailable" no longer uses 60% opacity (muted ink on a surface instead). Gray "no match" tile darkened slightly so it separates from the white card.
+- Dark mode: Play/Highscores active pill was darker than its track; added a `--pill` token.
+- Phone fit: clubs/nations scale down below 360px, grid columns weighted (club wider, position narrower), added short nationality map (USA, N. Ireland, Czechia...) and "B'mouth".
+- Replaced the unicode arrow in the How-to modal with the same drawn SVG arrow used in tiles.
+Critique fixes:
+- Result card was appearing while tiles were still flipping; it now springs up after the flip finishes. Answer name is now the large line with details beneath instead of one run-on sentence.
+- Dropped the page-level pb-48 while playing (only reserve space for the card when it is showing).
+- Header: subtitle on its own row, wordmark + actions on one line.
+Polish: caret/scrollbar/selection themed from the palette, theme-color meta (light/dark), inline SVG favicon, hover state on buttons, `prefers-reduced-transparency` fallback for the glass header.
+Known/accepted: tile colours are green/yellow/gray as specified (no extra shape marks); GuessRow flip animation replays when returning from Highscores.

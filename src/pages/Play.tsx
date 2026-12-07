@@ -11,7 +11,7 @@ export default function Play() {
   const done = status !== 'playing'
 
   return (
-    <div className="pb-48">
+    <div className={done ? 'pb-64' : 'pb-12'}>
       <div className="mb-4 flex items-baseline justify-between px-1">
         <h1 className="text-lg font-semibold">
           {done ? (status === 'won' ? 'Solved' : 'Game over') : 'Who is it?'}
@@ -24,18 +24,18 @@ export default function Play() {
       <SearchBox players={players} guessedIds={guessedIds} disabled={done} onGuess={submit} />
 
       {guesses.length > 0 && (
-        <div role="table" aria-label="Your guesses" className="mt-2">
-          <div role="row" className="mb-2 grid grid-cols-4 gap-1.5 px-3 text-center text-[0.6875rem] font-semibold uppercase tracking-wider text-ink-2">
-            <span role="columnheader">Club</span>
-            <span role="columnheader">Nation</span>
-            <span role="columnheader">Pos</span>
-            <span role="columnheader">Age</span>
+        <div className="mt-2">
+          <div aria-hidden="true" className="mb-2 grid grid-cols-[1.3fr_1.1fr_0.8fr_1fr] gap-1.5 px-3 text-center text-[0.6875rem] font-semibold uppercase tracking-wider text-ink-2">
+            <span>Club</span>
+            <span>Nation</span>
+            <span>Pos</span>
+            <span>Age</span>
           </div>
-          <div className="flex flex-col gap-3">
+          <ol aria-label="Your guesses, newest first" className="flex flex-col gap-3">
             {[...guesses].reverse().map((g, i) => (
               <GuessRow key={g.player.id} result={g} pulse={status === 'won' && i === 0} />
             ))}
-          </div>
+          </ol>
         </div>
       )}
 

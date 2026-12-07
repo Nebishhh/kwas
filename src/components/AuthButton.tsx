@@ -3,7 +3,7 @@ import Button from './Button'
 
 export default function AuthButton() {
   const { enabled, loading, user, username, signIn, signOut } = useAuth()
-  const small = '!h-9 !px-3.5 text-sm'
+  const small = '!h-10 !px-4 text-sm'
 
   if (!enabled) {
     return (
@@ -13,7 +13,7 @@ export default function AuthButton() {
       </Button>
     )
   }
-  if (loading) return <span className="h-9 w-20" aria-hidden="true" />
+  if (loading) return <span className="h-10 w-20" aria-hidden="true" />
   if (user) {
     return (
       <div className="flex items-center gap-2">

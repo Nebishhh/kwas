@@ -55,7 +55,7 @@ export default function App() {
         nav={<Nav />}
         actions={
           <>
-            <Button variant="secondary" aria-label="How to play" onClick={() => setHelp(true)} className="!h-9 !w-9 !p-0">
+            <Button variant="secondary" aria-label="How to play" onClick={() => setHelp(true)} className="!h-10 !w-10 !p-0">
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                 <circle cx="9" cy="9" r="7.25" stroke="currentColor" strokeWidth="1.6" />
                 <path d="M7 7.2a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />

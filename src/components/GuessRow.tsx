@@ -1,48 +1,35 @@
 import { motion } from 'motion/react'
 import type { GuessResult } from '../game'
-import { shortClub, shortPosition } from '../lib/clubs'
-import Tile, { HINT_LABEL } from './Tile'
-
-function Arrow({ dir }: { dir: 'up' | 'down' }) {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"
-      className={dir === 'down' ? 'rotate-180' : ''}>
-      <path d="M7 12V2M7 2L3 6M7 2l4 4" stroke="currentColor" strokeWidth="2"
-        strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
+import { shortClub, shortNation, shortPosition } from '../lib/clubs'
+import Arrow from './Arrow'
+import Tile from './Tile'
 
 export default function GuessRow({ result, pulse }: { result: GuessResult; pulse: boolean }) {
   const { player: p } = result
-  const ageTone = result.age === 'match' ? 'match' : 'none'
-  const ageText =
-    result.age === 'match' ? 'correct age' : result.age === 'higher' ? 'older than this' : 'younger than this'
+  const ageHint =
+    result.age === 'match' ? 'match' : result.age === 'higher' ? 'answer is older' : 'answer is younger'
   return (
-    <motion.div
-      role="row"
+    <motion.li
       animate={pulse ? { scale: [1, 1.03, 1] } : undefined}
       transition={{ delay: 0.9, duration: 0.6, ease: 'easeInOut' }}
       className="rounded-2xl bg-surface p-3 shadow-card"
     >
       <p className="mb-2 truncate px-1 text-sm font-semibold">{p.name}</p>
-      <div className="grid grid-cols-4 gap-1.5">
-        <Tile index={0} tone={result.club} label={`Club ${p.club}, ${HINT_LABEL[result.club]}`}>
-          <span className="break-words">{shortClub(p.club)}</span>
+      <div className="grid grid-cols-[1.3fr_1.1fr_0.8fr_1fr] gap-1.5">
+        <Tile index={0} tone={result.club} field="Club">
+          <span className="min-w-0 break-words">{shortClub(p.club)}</span>
         </Tile>
-        <Tile index={1} tone={result.nationality}
-          label={`Nationality ${p.nationality}, ${HINT_LABEL[result.nationality]}`}>
-          <span className="min-w-0 break-words hyphens-auto text-[0.75rem]" lang="en">{p.nationality}</span>
+        <Tile index={1} tone={result.nationality} field="Nationality">
+          <span className="min-w-0 break-words min-[360px]:text-xs">{shortNation(p.nationality)}</span>
         </Tile>
-        <Tile index={2} tone={result.position}
-          label={`Position ${p.sub_position}, ${HINT_LABEL[result.position]}`}>
-          {shortPosition(p.sub_position)}
+        <Tile index={2} tone={result.position} field="Position">
+          <abbr title={p.sub_position} className="no-underline">{shortPosition(p.sub_position)}</abbr>
         </Tile>
-        <Tile index={3} tone={ageTone} label={`Age ${p.age}, ${ageText}`}>
+        <Tile index={3} tone={result.age === 'match' ? 'match' : 'none'} field="Age" hintText={ageHint}>
           <span className="tabular text-base">{p.age}</span>
           {result.age !== 'match' && <Arrow dir={result.age === 'higher' ? 'up' : 'down'} />}
         </Tile>
       </div>
-    </motion.div>
+    </motion.li>
   )
 }

@@ -16,7 +16,7 @@ export default function Button({
     <motion.button
       whileTap={{ scale: 0.97 }}
       transition={{ type: 'spring', stiffness: 600, damping: 30 }}
-      className={`inline-flex h-11 items-center justify-center rounded-full px-5 text-[0.9375rem] font-semibold ${styles} ${className}`}
+      className={`inline-flex h-11 transition-[filter] hover:brightness-95 disabled:hover:brightness-100 items-center justify-center rounded-full px-5 text-[0.9375rem] font-semibold ${styles} ${className}`}
       {...props}
     />
   )

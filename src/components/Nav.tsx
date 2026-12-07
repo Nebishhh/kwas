@@ -20,7 +20,7 @@ export default function Nav() {
                 <motion.span
                   layoutId="nav-pill"
                   transition={{ type: 'spring', stiffness: 500, damping: 38 }}
-                  className="absolute inset-0 -z-10 rounded-full bg-surface shadow-card"
+                  className="absolute inset-0 -z-10 rounded-full bg-pill shadow-card"
                 />
               )}
               {it.label}

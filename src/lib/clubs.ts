@@ -1,6 +1,6 @@
 /** Short club names so tiles fit on a phone. */
 export const CLUB_SHORT: Record<string, string> = {
-  'AFC Bournemouth': 'Bournemouth',
+  'AFC Bournemouth': "B'mouth",
   'Arsenal FC': 'Arsenal',
   'Aston Villa': 'Aston Villa',
   'Brentford FC': 'Brentford',
@@ -41,3 +41,14 @@ export const POSITION_SHORT: Record<string, string> = {
 }
 
 export const shortPosition = (sub: string) => POSITION_SHORT[sub] ?? sub
+
+const NATION_SHORT: Record<string, string> = {
+  'Trinidad and Tobago': 'Trinidad & Tobago',
+  'Northern Ireland': 'N. Ireland',
+  'Czech Republic': 'Czechia',
+  "Cote d'Ivoire": 'Ivory Coast',
+  'United States': 'USA',
+  'Bosnia-Herzegovina': 'Bosnia',
+}
+
+export const shortNation = (n: string) => NATION_SHORT[n] ?? n

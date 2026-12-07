@@ -4,6 +4,7 @@
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-pill: var(--pill);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-line: var(--line);
@@ -27,6 +28,7 @@
   --bg: #f5f5f7;
   --surface: #ffffff;
   --surface-2: #ededf0;
+  --pill: #ffffff;
   --ink: #1d1d1f;
   --ink-2: #6e6e73;
   --line: rgb(0 0 0 / 0.1);
@@ -37,7 +39,7 @@
   --match-ink: #052e12;
   --close: #ffcc00;
   --close-ink: #302600;
-  --none: #e5e5ea;
+  --none: #dcdce1;
   --none-ink: #3a3a3c;
   --scrim: rgb(0 0 0 / 0.32);
 }
@@ -47,6 +49,7 @@
     --bg: #000000;
     --surface: #1c1c1e;
     --surface-2: #2c2c2e;
+    --pill: #636366;
     --ink: #f5f5f7;
     --ink-2: #a1a1a6;
     --line: rgb(255 255 255 / 0.14);
@@ -94,3 +97,6 @@ button { font: inherit; cursor: pointer; touch-action: manipulation; }
 @media (prefers-reduced-transparency: reduce) {
   .glass { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+input { caret-color: var(--accent); }
+ul[role="listbox"] { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
