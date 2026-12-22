@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom'
 
 const items = [
   { to: '/', label: 'Play' },
-  { to: '/highscores', label: 'Highscores' },
+  { to: '/stats', label: 'Stats' },
 ]
 
 export default function Nav() {
