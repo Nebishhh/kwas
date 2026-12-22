@@ -9,38 +9,27 @@ A mystery player is picked at random. You have 8 guesses; every guess shows tile
 - Gray: no match
 - Age tile: an arrow points toward the right age (up = older, down = younger)
 
-Sign in with GitHub to save finished games, see your own stats and appear on the leaderboard. Guests can play, but nothing is saved.
+No account needed. Your stats are saved in your browser, so they stay on the device you play on.
 
-**Stack:** Vite, React, TypeScript, Tailwind CSS v4, Motion, Supabase (GitHub OAuth + Postgres), Vercel.
+**Stack:** Vite, React, TypeScript, Tailwind CSS v4, Motion, Vercel.
 
 ## Setup
 
 ```bash
 npm install
-cp .env.example .env     # then fill in the two Supabase values (optional, see below)
 npm run dev              # http://localhost:5173
 ```
 
 Other scripts:
 
 ```bash
-npm test                 # Vitest unit tests for the game logic
+npm test                 # Vitest unit tests
 npm run build            # type-check + production build into dist/
 ```
 
-Without a `.env` the game is still fully playable; login and highscores show as unavailable.
-
-### Supabase (login + leaderboard)
-
-1. Create a Supabase project and run `supabase/migrations/001_init.sql` in the SQL editor.
-2. Enable the GitHub provider under Authentication and add your site URLs as redirect URLs.
-3. Put the project URL and anon key in `.env` (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`).
-
-Create a Supabase project, run `supabase/migrations/001_init.sql` in its SQL Editor, enable the GitHub provider, then copy `.env.example` to `.env` and fill in the URL and key.
-
 ### Deploying to Vercel
 
-Import the repo in Vercel (Vite preset), add the same two environment variables, and deploy. `vercel.json` rewrites all routes to `index.html` so `/highscores` works on refresh.
+Import the repo in Vercel (Vite preset) and deploy. There are no environment variables to set. `vercel.json` rewrites all routes to `index.html` so `/stats` works on refresh.
 
 ### Rebuilding the player data
 
@@ -58,7 +47,8 @@ Player data comes from the Kaggle dataset [davidcariboo/player-scores](https://w
 
 ## Known limitations
 
-- **The answer is checked client-side.** The mystery player lives in the browser, so someone with dev tools can find it. Saved results are self-reported by the client, so the leaderboard can be gamed. Fine for a class project; a real version would validate guesses on a server.
+- **The answer is checked client-side.** The mystery player lives in the browser, so someone with dev tools can find it. Fine for a casual game; a competitive version would validate guesses on a server.
+- **Stats live in one browser.** Clearing site data resets them, and they do not follow you to another device.
 - **The data is a snapshot.** Transfers, new signings and ages after the snapshot are not reflected. Ages are computed against a fixed date, not today's.
 - Mystery players are drawn from the 350 most valuable players in the snapshot; every squad player can still be guessed.
 - Colour is the main hint signal (screen readers get text for each tile); there are no extra shape marks for colour-blind players beyond the age arrows.

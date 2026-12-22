@@ -1,14 +1,12 @@
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useCallback, useEffect, useState } from 'react'
 import Header from './components/Header'
 import HowToPlay from './components/HowToPlay'
 import Button from './components/Button'
 import Play from './pages/Play'
-import Highscores from './pages/Highscores'
+import Stats from './pages/Stats'
 import Nav from './components/Nav'
-import AuthButton from './components/AuthButton'
-import { AuthProvider } from './lib/auth'
 import { GameProvider } from './hooks/GameContext'
 
 const SEEN_KEY = 'kwas:seen-howto'
@@ -26,7 +24,8 @@ function Pages() {
       >
         <Routes location={location}>
           <Route path="/" element={<Play />} />
-          <Route path="/highscores" element={<Highscores />} />
+          <Route path="/stats" element={<Stats />} />
+          <Route path="/highscores" element={<Navigate to="/stats" replace />} />
           <Route path="*" element={<Play />} />
         </Routes>
       </motion.div>
@@ -48,22 +47,18 @@ export default function App() {
 
   return (
     <BrowserRouter>
-    <AuthProvider>
     <GameProvider>
     <MotionConfig reducedMotion="user">
       <Header
         nav={<Nav />}
         actions={
-          <>
-            <Button variant="secondary" aria-label="How to play" onClick={() => setHelp(true)} className="!h-10 !w-10 !p-0">
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                <circle cx="9" cy="9" r="7.25" stroke="currentColor" strokeWidth="1.6" />
-                <path d="M7 7.2a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                <circle cx="9" cy="13" r="0.9" fill="currentColor" />
-              </svg>
-            </Button>
-            <AuthButton />
-          </>
+          <Button variant="secondary" aria-label="How to play" onClick={() => setHelp(true)} className="!h-10 !w-10 !p-0">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="7.25" stroke="currentColor" strokeWidth="1.6" />
+              <path d="M7 7.2a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              <circle cx="9" cy="13" r="0.9" fill="currentColor" />
+            </svg>
+          </Button>
         }
       />
       <main className="mx-auto w-full max-w-[640px] px-4 pt-6">
@@ -72,7 +67,6 @@ export default function App() {
       <HowToPlay open={help} onClose={closeHelp} />
     </MotionConfig>
     </GameProvider>
-    </AuthProvider>
     </BrowserRouter>
   )
 }
