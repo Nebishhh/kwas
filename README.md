@@ -2,6 +2,10 @@
 
 A Premier League "guess the player" game. *Kwas* is Amharic for "ball".
 
+Play it live: https://kwas.nebanebish.com
+
+![A Kwas game in progress with four guesses, showing green, yellow and gray tiles and age arrows](docs/screenshot.png)
+
 A mystery player is picked at random. You have 8 guesses; every guess shows tiles for **club**, **nationality**, **position** and **age**:
 
 - Green: match
@@ -43,13 +47,10 @@ It keeps players whose latest season is the newest in the file and whose club is
 
 ## Data attribution
 
-Player data comes from the Kaggle dataset [davidcariboo/player-scores](https://www.kaggle.com/datasets/davidcariboo/player-scores), which is sourced from [Transfermarkt](https://www.transfermarkt.com). Used here for a class project; all rights belong to the original owners.
+Player data comes from the Kaggle dataset [davidcariboo/player-scores](https://www.kaggle.com/datasets/davidcariboo/player-scores), which is sourced from [Transfermarkt](https://www.transfermarkt.com). Built as a class project; all rights belong to the original owners.
 
 ## Known limitations
 
-- **The answer is checked client-side.** The mystery player lives in the browser, so someone with dev tools can find it. Fine for a casual game; a competitive version would validate guesses on a server.
-- **Stats live in one browser.** Clearing site data resets them, and they do not follow you to another device.
-- **The data is a snapshot.** Transfers, new signings and ages after the snapshot are not reflected. Ages are computed against a fixed date, not today's.
-- Mystery players are drawn from the 350 most valuable players in the snapshot; every squad player can still be guessed.
-- Colour is the main hint signal (screen readers get text for each tile); there are no extra shape marks for colour-blind players beyond the age arrows.
-- Player names and nationalities are Transfermarkt's, so some use their spellings (for example "Cote d'Ivoire").
+- The answer is checked in the browser, so someone with dev tools can find it.
+- Stats stay on one device and reset if you clear your browser data.
+- The player data is a snapshot, so later transfers and birthdays are not included.
